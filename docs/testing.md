@@ -16,7 +16,8 @@ Use a separate launcher profile for each supported client. Put the same release 
 | Enable Shuffle and cycle Repeat twice | The selected song stays in place and Repeat shows a small 1. |
 | Set Music to 0%, 100%, then an intermediate value | The percentage follows the slider. The game saves the value on release. Master Volume and Blocks remain unchanged. |
 | Start a track, then skip to the next one | The top-right notification shows the new title and artist. Rapid skips replace the previous notification. |
-| Switch Now Playing off in the sidebar | The current notification disappears. Further song changes stay silent on screen. Reopening the player retains the setting. |
+| Let a notification finish | The card slides and fades in for 0.6 seconds, stays at full opacity for 3.4 seconds, then slides and fades out for 0.6 seconds. The title, artist, and artwork fade together. |
+| Switch Now Playing off in the sidebar | The current notification slides and fades away. Further song changes show no notification. Reopening the player retains the setting. |
 | Turn Now Playing back on and wait for a different song | The next track is announced. Seeking or resuming the same track does not repeat the notification. |
 | Start a track and move the volume slider | The music level changes during the drag. Playback continues. |
 | Mute and unmute with the speaker | The level falls to 0% and returns to its previous value. |
@@ -27,6 +28,6 @@ Use a separate launcher profile for each supported client. Put the same release 
 | Seek near the end with Repeat One, then with Repeat Off | The first run restarts the same track. The second advances to the next track if one is queued. |
 | Click Stop, then close Minefy | Control returns to the game music scheduler and the original menu. |
 
-The development build was exercised in isolated Windows demo profiles with locally generated silent Vorbis files. The tests checked the player’s channel level, saved preferences, and timeline transitions. They compared each notification to the active track, checked that turning the switch off dismissed it, and confirmed that seeking and resuming left the notification timer unchanged.
+We tested Minefy 1.0.0 in isolated Windows demo profiles with locally generated silent Vorbis files. The tests checked the player’s channel level, saved preferences, and timeline transitions. They compared each notification to the active track, sampled opacity during entry and exit, checked that turning the switch off dismissed the card, and confirmed that seeking and resuming left the notification timer unchanged.
 
 These checks do not assess perceived loudness, output device latency, or compatibility with third-party audio mods. The release JAR contains no test audio or game assets.

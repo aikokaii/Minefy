@@ -10,7 +10,39 @@ public final class Checks {
         checks++;
     }
 
+    private static void checkToastMotion() {
+        ToastMotion animation = new ToastMotion();
+        long slide = ToastMotion.SLIDE_NS, exit = ToastMotion.EXIT_AFTER_NS;
+        check(!animation.showing() && animation.opacity(0) == 0);
+        animation.setShowing(true, 0);
+        check(animation.showing() && animation.opacity(0) == 0);
+        check(animation.opacity(slide / 2) == 0.5f);
+        check(animation.opacity(slide) == 1 && animation.opacity(exit) == 1);
+        check(ToastMotion.slide(0) == 0 && ToastMotion.slide(1) == 1);
+        check(ToastMotion.tint(0xffedf6fa, 0.5f) == 0x80edf6fa);
+        check(ToastMotion.tint(0x90000000, 0.5f) == 0x48000000);
+        check(ToastMotion.tint(0xff70edbe, 1) == 0xff70edbe);
+        check(ToastMotion.tint(0xff70edbe, 0) >>> 24 == 0);
+        animation.setShowing(false, exit);
+        check(!animation.showing() && animation.opacity(exit) == 1);
+        check(animation.opacity(exit + slide / 2) == 0.5f);
+        check(animation.opacity(exit + slide) == 0);
+        float last = 1;
+        for (int i = 1; i <= 60; i++) {
+            float a = animation.opacity(exit + i * slide / 60);
+            check(a >= 0 && a <= last && ToastMotion.slide(a) <= ToastMotion.slide(last));
+            last = a;
+        }
+        // A second song during the exit reverses the motion without flashing.
+        animation.setShowing(true, exit + slide / 2);
+        check(animation.opacity(exit + slide / 2) == 0.5f);
+        check(animation.opacity(exit + slide) == 1);
+        animation.setShowing(true, exit + slide);
+        check(animation.opacity(exit + slide) == 1);
+    }
+
     public static void main(String[] args) throws Exception {
+        checkToastMotion();
         check(Timeline.format(198000).equals("3:18"));
         check(Timeline.remaining(198000,208000).equals("-0:10"));
         check(Timeline.remaining(198500,208000).equals("-0:10"));

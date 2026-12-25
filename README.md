@@ -8,7 +8,7 @@ Play Minecraft's soundtrack and music discs from the title screen or the pause m
 
 ## Installation
 
-Use the same **minefy-1.0.0.jar** for every release in the table. This is a client-side development build for Minecraft Java Edition. It requires **Fabric Loader 0.20.1 or later** and **Java 25**. Fabric API and server installation are unnecessary.
+Use the same **minefy-1.0.0.jar** for every Minecraft Java Edition release in the table. Install it on your client with **Fabric Loader 0.20.1 or later** and **Java 25**. You can use Minefy without Fabric API or a server mod.
 
 | Supported Minecraft releases | Soundtrack | Music discs | Total |
 | --- | ---: | ---: | ---: |
@@ -40,7 +40,9 @@ Scroll in the sidebar or song list to see more items. Editing a playlist leaves 
 
 ### Now Playing
 
-When a track starts, Minefy shows its title and artist in the upper-right corner for about four seconds. Use the **Now Playing** switch at the bottom of the sidebar to turn these notifications off or back on. The setting is on by default and saved in your profile. Seeking, resuming, and repeating the same song keep the screen clear.
+When a song starts, its title and artist slide in from the right and fade into view. The notification stays fully visible for about 3.4 seconds, then slides back out as it fades. Each transition takes 0.6 seconds.
+
+Skipping to another song updates the same notification. Seeking, resuming, and repeating the same song leave the timer alone. Use the **Now Playing** switch at the bottom of the sidebar to turn notifications off or back on. Minefy enables them by default and remembers your choice.
 
 ![Now Playing notification](docs/now-playing.png)
 
