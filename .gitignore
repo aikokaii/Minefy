@@ -1,0 +1,9 @@
+/build/
+*.class
+*.log
+*.iml
+.idea/
+.vscode/
+__pycache__/
+.DS_Store
+Thumbs.db
